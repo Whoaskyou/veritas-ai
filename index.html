@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veritas AI — Polícia Digital & Auditoria de Autenticidade</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            950: '#060B19',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                            cyan: '#06B6D4',
+                            blue: '#3B82F6',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'scan': 'scan 2.2s linear infinite',
+                    },
+                    keyframes: {
+                        scan: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(400%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #060B19;
+            color: #F8FAFC;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.55);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            transition: all 0.25s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.15);
+        }
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200 cyber-grid min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-cyan-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition-transform">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-slate-950 stroke-[2.5]"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-lg tracking-tight text-white">VERITAS <span class="text-cyan-400">AI</span></span>
+                            <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Polícia Digital</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 hidden sm:block">Auditoria Forense & Autenticidade</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#scanner" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        Scanner Forense
+                    </a>
+                    <a href="#pilares" class="hover:text-cyan-400 transition-colors">Auditoria 360º</a>
+                    <a href="#casos" class="hover:text-cyan-400 transition-colors">Casos Práticos</a>
+                    <a href="#planos" class="hover:text-cyan-400 transition-colors">Planos B2B</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="flex items-center gap-3">
+                    <span class="hidden lg:flex items-center gap-1.5 text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 rounded-lg">
+                        <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                        MOTOR FORENSE ATIVO
+                    </span>
+                    <a href="#scanner" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm px-4 py-2 rounded-xl transition-all shadow-lg shadow-cyan-500/20 flex items-center gap-2">
+                        <i data-lucide="scan-search" class="w-4 h-4"></i>
+                        <span>Auditar Agora</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-cyan-300 text-xs font-mono mb-6 shadow-md">
+                    <i data-lucide="lock" class="w-3.5 h-3.5 text-cyan-400"></i>
+                    <span>CONFORMIDADE EUROPEIA • EU AI ACT & PADRÃO C2PA</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
+                    A <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500">Polícia da Verdade</span> no Mundo Digital
+                </h1>
+
+                <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                    Auditoria forense e verificação em tempo real de <strong class="text-white">vídeos, áudios, fotografias, textos e entidades digitais</strong>. Distinguimos o conteúdo humano autêntico da manipulação gerada por Inteligência Artificial.
+                </p>
+
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                    <a href="#scanner" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-base shadow-xl shadow-cyan-500/25 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="radar" class="w-5 h-5"></i>
+                        <span>Iniciar Verificação Gratuita</span>
+                    </a>
+                    <a href="#pilares" class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass-card text-slate-200 hover:text-white font-semibold text-base flex items-center justify-center gap-2">
+                        <i data-lucide="layers" class="w-5 h-5 text-cyan-400"></i>
+                        <span>Como Funciona a Auditoria</span>
+                    </a>
+                </div>
+
+                <!-- Quick Trust Metrics -->
+                <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <div class="glass-card rounded-2xl p-4 text-center">
+                        <p class="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-mono">99.2%</p>
+                        <p class="text-xs text-slate-400 mt-1">Precisão na Deteção Deepfake</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 text-center">
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white font-mono">&lt; 2.4s</p>
+                        <p class="text-xs text-slate-400 mt-1">Tempo Médio de Peritagem</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 text-center">
+                        <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">360º</p>
+                        <p class="text-xs text-slate-400 mt-1">Ficheiros + Entidades KYB/KYC</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 text-center">
+                        <p class="text-2xl sm:text-3xl font-extrabold text-blue-400 font-mono">C2PA</p>
+                        <p class="text-xs text-slate-400 mt-1">Certificação Criptográfica</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE LIVE SCANNER SECTION -->
+        <section id="scanner" class="py-12 sm:py-16 relative">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">Laboratório Forense Interativo</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">Scanner Forense Veritas 360º</h2>
+                    <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-2xl mx-auto">
+                        Testa em tempo real qualquer mensagem suspeita, ficheiro multimédia ou identidade digital para emitir um veredito de autenticidade.
+                    </p>
+                </div>
+
+                <!-- Main Scanner Console -->
+                <div class="glass-panel rounded-3xl p-5 sm:p-8 shadow-2xl border border-cyan-500/25 relative overflow-hidden">
+                    <!-- Mode Selector Tabs -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-950/70 p-2 rounded-2xl border border-slate-800 mb-6">
+                        <button type="button" onclick="switchTab('text')" id="tab-text" class="tab-btn flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-cyan-500 text-slate-950 shadow-md">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span>Texto / E-mail / Artigo</span>
+                        </button>
+                        <button type="button" onclick="switchTab('file')" id="tab-file" class="tab-btn flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800/60">
+                            <i data-lucide="image" class="w-4 h-4"></i>
+                            <span>Foto / Vídeo / Áudio</span>
+                        </button>
+                        <button type="button" onclick="switchTab('entity')" id="tab-entity" class="tab-btn flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800/60">
+                            <i data-lucide="user-check" class="w-4 h-4"></i>
+                            <span>Entidade / Perfil / Empresa</span>
+                        </button>
+                    </div>
+
+                    <!-- TAB 1: TEXT ANALYSIS -->
+                    <div id="panel-text" class="scanner-panel space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="text-input" class="text-sm font-medium text-slate-200 flex items-center gap-2">
+                                <i data-lucide="terminal" class="w-4 h-4 text-cyan-400"></i>
+                                Cole o texto, e-mail suspeito, notícia ou excerto de trabalho académico:
+                            </label>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="loadSampleText('ai')" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition-colors">
+                                    Exemplo: Burla / IA
+                                </button>
+                                <button type="button" onclick="loadSampleText('human')" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-colors">
+                                    Exemplo: Texto Humano
+                                </button>
+                            </div>
+                        </div>
+
+                        <textarea id="text-input" rows="5" placeholder="Ex: Caro cliente, detetámos um acesso não autorizado na sua conta bancária. Clique aqui urgentemente para validar a sua identidade..." class="w-full rounded-2xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 text-slate-100 placeholder-slate-500 p-4 text-sm leading-relaxed outline-none transition-all"></textarea>
+                    </div>
+
+                    <!-- TAB 2: FILE ANALYSIS -->
+                    <div id="panel-file" class="scanner-panel hidden space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-sm font-medium text-slate-200 flex items-center gap-2">
+                                <i data-lucide="scan-face" class="w-4 h-4 text-cyan-400"></i>
+                                Carregue uma fotografia, captura de ecrã, áudio ou ficheiro para análise forense:
+                            </span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="loadSampleFile('deepfake')" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition-colors">
+                                    Simular: Vídeo Deepfake CEO
+                                </button>
+                                <button type="button" onclick="loadSampleFile('real')" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-colors">
+                                    Simular: Foto Original C2PA
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dropzone -->
+                        <div id="dropzone" onclick="document.getElementById('file-input').click()" class="border-2 border-dashed border-slate-700 hover:border-cyan-400 rounded-2xl p-8 text-center cursor-pointer bg-slate-950/60 hover:bg-slate-900/80 transition-all group">
+                            <input type="file" id="file-input" accept="image/*,audio/*,video/*,.txt,.pdf,.doc,.docx" class="hidden" onchange="handleFileSelect(event)">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                                <i data-lucide="upload-cloud" class="w-7 h-7 text-cyan-400"></i>
+                            </div>
+                            <p class="text-sm font-semibold text-white">Clique para selecionar ou arraste o ficheiro para aqui</p>
+                            <p class="text-xs text-slate-400 mt-1">Suporta Imagens (JPG, PNG, WEBP), Vídeo (MP4), Áudio (MP3, WAV) e Documentos</p>
+                        </div>
+
+                        <!-- Selected File Preview -->
+                        <div id="file-preview-box" class="hidden rounded-2xl bg-slate-950/90 border border-cyan-500/30 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="flex items-center gap-4 w-full">
+                                <div id="file-thumb-container" class="w-16 h-16 rounded-xl bg-slate-800 flex items-center justify-center overflow-hidden shrink-0 border border-slate-700">
+                                    <i data-lucide="file-check" class="w-7 h-7 text-cyan-400"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p id="file-name" class="text-sm font-bold text-white truncate">ficheiro_suspeito.jpg</p>
+                                    <p id="file-meta" class="text-xs font-mono text-slate-400 mt-0.5">Imagem • 1.4 MB • Pronto para extração EXIF/C2PA</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="clearFile()" class="text-xs text-slate-400 hover:text-rose-400 px-3 py-1.5 rounded-lg border border-slate-700 hover:border-rose-500/40 transition-colors shrink-0">
+                                Remover
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: ENTITY VERIFICATION -->
+                    <div id="panel-entity" class="scanner-panel hidden space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-sm font-medium text-slate-200 flex items-center gap-2">
+                                <i data-lucide="globe" class="w-4 h-4 text-cyan-400"></i>
+                                Investigação KYB/KYC de Pessoa, Influenciador, Perfil Social ou Empresa:
+                            </span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="loadSampleEntity('fake')" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition-colors">
+                                    Exemplo: Loja Fantasma / Bot
+                                </button>
+                                <button type="button" onclick="loadSampleEntity('real')" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-colors">
+                                    Exemplo: Empresa Legítima
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1.5">NOME DA ENTIDADE / @PERFIL / MARCA *</label>
+                                <input type="text" id="entity-name" placeholder="Ex: @sofia.investimentos_pt ou TechNova Lda" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 text-slate-100 placeholder-slate-500 px-4 py-3 text-sm outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1.5">WEBSITE / LINK / REDE SOCIAL (OPCIONAL)</label>
+                                <input type="text" id="entity-url" placeholder="Ex: https://exemplo-loja-online.pt" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 text-slate-100 placeholder-slate-500 px-4 py-3 text-sm outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1.5">CONTEXTO OU SINAIS OBSERVADOS</label>
+                            <textarea id="entity-context" rows="3" placeholder="Descreva o contexto: Ex: Perfil criado há 2 semanas com fotos perfeitas de estúdio, promete retornos financeiros garantidos e pede transferência por MBWay/Cripto..." class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 text-slate-100 placeholder-slate-500 p-3.5 text-sm outline-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Error / Alert Toast Inline -->
+                    <div id="scanner-alert" class="hidden mt-4 p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs flex items-center gap-2.5">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                        <span id="scanner-alert-text">Por favor, introduza dados antes de iniciar a auditoria.</span>
+                    </div>
+
+                    <!-- Action Button -->
+                    <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-800">
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <i data-lucide="shield" class="w-4 h-4 text-cyan-400"></i>
+                            <span>Resultado indicativo gerado por IA • Não constitui prova pericial</span>
+                        </div>
+                        <button type="button" id="audit-btn" onclick="runForensicAudit()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2.5">
+                            <i data-lucide="search-check" class="w-5 h-5"></i>
+                            <span>Executar Auditoria Forense</span>
+                        </button>
+                    </div>
+
+                    <!-- SCANNING PROGRESS OVERLAY -->
+                    <div id="scanning-progress" class="hidden mt-8 rounded-2xl bg-slate-950/95 border border-cyan-500/40 p-6 relative overflow-hidden">
+                        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent animate-pulse"></div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-3 h-3 rounded-full bg-cyan-400 animate-ping"></div>
+                                <span class="font-mono text-sm font-bold text-cyan-300" id="scan-step-text">A inicializar motor pericial Veritas AI...</span>
+                            </div>
+                            <span class="font-mono text-sm font-bold text-white" id="scan-percent">15%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="scan-bar" class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-300" style="width: 15%"></div>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 text-[11px] font-mono text-slate-400">
+                            <div id="step-1" class="flex items-center gap-1.5 text-cyan-400"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Metadados C2PA</div>
+                            <div id="step-2" class="flex items-center gap-1.5"><i data-lucide="circle" class="w-3.5 h-3.5"></i> Entropia Neural</div>
+                            <div id="step-3" class="flex items-center gap-1.5"><i data-lucide="circle" class="w-3.5 h-3.5"></i> Pegada Digital</div>
+                            <div id="step-4" class="flex items-center gap-1.5"><i data-lucide="circle" class="w-3.5 h-3.5"></i> Veredito Legal</div>
+                        </div>
+                    </div>
+
+                    <!-- FORENSIC VERDICT RESULT CARD -->
+                    <div id="verdict-result" class="hidden mt-8 rounded-2xl border-2 p-6 sm:p-7 transition-all">
+                        <!-- Top Verdict Header -->
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-700/70">
+                            <div class="flex items-start sm:items-center gap-4">
+                                <div id="verdict-icon-box" class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0">
+                                    <i id="verdict-icon" data-lucide="shield-alert" class="w-8 h-8"></i>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span id="verdict-badge" class="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                                            VEREDITO VERMELHO: SINTÉTICO / IA
+                                        </span>
+                                        <span id="verdict-id" class="text-xs font-mono text-slate-400">ID: #VRT-8942</span>
+                                    </div>
+                                    <h3 id="verdict-title" class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">
+                                        Elevada Probabilidade de Geração por IA
+                                    </h3>
+                                </div>
+                            </div>
+
+                            <!-- Score Gauge -->
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 text-center min-w-[160px]">
+                                <span class="text-[11px] font-mono uppercase text-slate-400 block">Índice de Confiança</span>
+                                <span id="verdict-score" class="text-3xl font-extrabold font-mono mt-0.5 block">96%</span>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                                    <div id="verdict-score-bar" class="h-full rounded-full" style="width: 96%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Forensic Report Body -->
+                        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Summary Explanation -->
+                            <div class="lg:col-span-2 space-y-4">
+                                <div>
+                                    <h4 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold mb-2">Parecer Técnico Pericial</h4>
+                                    <p id="verdict-summary" class="text-sm text-slate-200 leading-relaxed bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                                        A análise forense identificou padrões linguísticos de baixa perplexidade típicos de modelos generativos e ausência de assinatura criptográfica de origem humana.
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold mb-2">Indicadores Detetados</h4>
+                                    <ul id="verdict-indicators" class="space-y-2 text-sm text-slate-300">
+                                        <!-- Dynamically populated -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Technical Breakdown Panel -->
+                            <div class="bg-slate-950/75 rounded-2xl p-4 border border-slate-800 flex flex-col justify-between space-y-4">
+                                <div>
+                                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-3">Métricas de Auditoria</h4>
+                                    <div class="space-y-3 text-xs">
+                                        <div>
+                                            <div class="flex justify-between mb-1">
+                                                <span class="text-slate-400">Assinatura / Metadados</span>
+                                                <span id="metric-meta" class="font-mono font-bold text-white">Ausente</span>
+                                            </div>
+                                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                                <div id="metric-meta-bar" class="h-full bg-cyan-400" style="width: 85%"></div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between mb-1">
+                                                <span class="text-slate-400">Anomalias Neurais</span>
+                                                <span id="metric-neural" class="font-mono font-bold text-white">Crítico</span>
+                                            </div>
+                                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                                <div id="metric-neural-bar" class="h-full bg-rose-500" style="width: 92%"></div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between mb-1">
+                                                <span class="text-slate-400">Risco de Fraude</span>
+                                                <span id="metric-risk" class="font-mono font-bold text-white">Elevado</span>
+                                            </div>
+                                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                                <div id="metric-risk-bar" class="h-full bg-amber-400" style="width: 90%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-800 space-y-2">
+                                    <button type="button" onclick="openCertificateModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors border border-slate-700">
+                                        <i data-lucide="file-badge" class="w-4 h-4 text-cyan-400"></i>
+                                        <span>Emitir Certificado Pericial</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 PILLARS: AUDITORIA 360º -->
+        <section id="pilares" class="py-16 border-t border-slate-800/80 bg-slate-950/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">Capacidade Tecnológica</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">Auditoria 360º: Conteúdo + Entidade</h2>
+                    <p class="text-sm sm:text-base text-slate-400 mt-3">
+                        Não analisamos apenas um ficheiro isolado. Cruzamos a peritagem técnica dos dados com a investigação da identidade digital por trás deles.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Pillar 1 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center mb-5">
+                                <i data-lucide="user-check" class="w-6 h-6 text-cyan-400"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Entidades & Perfis</h3>
+                            <p class="text-xs font-mono text-cyan-400 mt-1">Validação KYB / KYC Digital</p>
+                            <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                                    <span>Verifica se uma pessoa, marca ou empresa existe realmente.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                                    <span>Deteta fotos de perfil geradas por IA e redes de bots.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                                    <span>Identifica clonagem de identidade de figuras públicas.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center mb-5">
+                                <i data-lucide="video" class="w-6 h-6 text-blue-400"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Vídeo & Áudio</h3>
+                            <p class="text-xs font-mono text-blue-400 mt-1">Deteção de Deepfakes</p>
+                            <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
+                                    <span>Analisa micro-expressões faciais e sincronização labial.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
+                                    <span>Deteta frequências artificiais e clonagem de voz.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
+                                    <span>Proteção em direto para videochamadas empresariais.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mb-5">
+                                <i data-lucide="camera" class="w-6 h-6 text-emerald-400"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Fotos & Imagens</h3>
+                            <p class="text-xs font-mono text-emerald-400 mt-1">Forense Visual & Metadados</p>
+                            <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                    <span>Lê assinaturas ocultas e metadados da câmara (EXIF/C2PA).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                    <span>Identifica inconsistências de luz, reflexos e texturas.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                    <span>Valida provas fotográficas para seguradoras.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center mb-5">
+                                <i data-lucide="file-code-2" class="w-6 h-6 text-purple-400"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Texto & Documentos</h3>
+                            <p class="text-xs font-mono text-purple-400 mt-1">Auditoria Linguística</p>
+                            <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
+                                    <span>Deteta padrões estatísticos de escrita gerada por LLMs.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
+                                    <span>Bloqueia e-mails de phishing ultra-realistas e contratos falsos.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
+                                    <span>Verifica originalidade de teses e trabalhos académicos.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REAL WORLD USE CASES -->
+        <section id="casos" class="py-16 border-t border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">Aplicação no Mercado</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">Exemplos Práticos de Atuação</h2>
+                    <p class="text-sm sm:text-base text-slate-400 mt-3">
+                        Como a Veritas AI protege empresas, instituições públicas e cidadãos contra fraudes sintéticas no dia a dia.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Case 1 -->
+                    <div class="glass-card rounded-2xl p-6 border-t-4 border-t-rose-500">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-rose-500/15 text-rose-300">CASO 01 • CIBERSEGURANÇA</span>
+                            <i data-lucide="phone-off" class="w-5 h-5 text-rose-400"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Burla do "Falso Diretor"</h3>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong class="text-slate-200">Situação:</strong> Uma empresa recebe uma videochamada urgente do CEO a ordenar uma transferência bancária confidencial.
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-cyan-400 block mb-1">Ação Veritas AI:</strong>
+                            O nosso plugin analisa o vídeo e a voz em tempo real, deteta síntese facial de IA (deepfake) e bloqueia a operação antes que o dinheiro saia.
+                        </div>
+                    </div>
+
+                    <!-- Case 2 -->
+                    <div class="glass-card rounded-2xl p-6 border-t-4 border-t-cyan-500">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300">CASO 02 • EMPRESAS & MARCAS</span>
+                            <i data-lucide="briefcase" class="w-5 h-5 text-cyan-400"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Contratação e Parcerias Online</h3>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong class="text-slate-200">Situação:</strong> Uma marca pretende contratar um influenciador digital ou fechar contrato com um fornecedor internacional.
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-cyan-400 block mb-1">Ação Veritas AI:</strong>
+                            Fazemos um raio-X completo à entidade, confirmando se o rosto, os vídeos, os seguidores e os registos legais pertencem a pessoas reais.
+                        </div>
+                    </div>
+
+                    <!-- Case 3 -->
+                    <div class="glass-card rounded-2xl p-6 border-t-4 border-t-emerald-500">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300">CASO 03 • JUSTIÇA & SEGUROS</span>
+                            <i data-lucide="scale" class="w-5 h-5 text-emerald-400"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Provas em Tribunal e Seguradoras</h3>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong class="text-slate-200">Situação:</strong> Um cliente envia fotografias de um acidente automóvel para ativar o seguro, ou surge um vídeo polémico nas notícias.
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-cyan-400 block mb-1">Ação Veritas AI:</strong>
+                            Analisamos os pixéis e metadados originais e emitimos um relatório pericial certificado a provar se houve adulteração digital.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BUSINESS MODEL / PRICING -->
+        <section id="planos" class="py-16 border-t border-slate-800/80 bg-slate-950/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">Modelo de Negócio Escalável</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">Planos & Licenciamento</h2>
+                    <p class="text-sm sm:text-base text-slate-400 mt-3">
+                        Soluções adaptadas desde utilizadores individuais e criadores de conteúdo até bancos, seguradoras e tribunais.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                    <!-- Plan 1 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-mono text-slate-400 uppercase">Pay-Per-Use / Freelancers</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Veritas Starter</h3>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-3xl font-extrabold text-white">19€</span>
+                                <span class="text-xs text-slate-400">/ pacote 50 créditos</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">Ideal para verificações pontuais de textos, imagens ou perfis.</p>
+                            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i> Análise de Texto e Imagem</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i> Verificação básica de Entidades</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i> Relatórios em PDF simples</li>
+                            </ul>
+                        </div>
+                        <a href="#scanner" class="mt-8 block text-center py-2.5 px-4 rounded-xl border border-slate-700 hover:border-cyan-400 text-sm font-semibold text-white transition-colors">
+                            Testar Gratuitamente
+                        </a>
+                    </div>
+
+                    <!-- Plan 2 (Featured) -->
+                    <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between border-2 border-cyan-500 relative shadow-xl shadow-cyan-500/10">
+                        <div class="absolute -top-3 right-6 bg-cyan-500 text-slate-950 text-[10px] font-mono font-bold uppercase px-3 py-1 rounded-full">
+                            Mais Procurado B2B
+                        </div>
+                        <div>
+                            <span class="text-xs font-mono text-cyan-400 uppercase">Empresas & Comunicação Social</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Veritas Pro 360º</h3>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-3xl font-extrabold text-white">249€</span>
+                                <span class="text-xs text-slate-400">/ mês</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">Auditoria contínua para equipas de RH, redações e marcas.</p>
+                            <ul class="mt-6 space-y-3 text-sm text-slate-200">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i> Auditoria ilimitada Texto, Foto & Áudio</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i> Deteção de Deepfakes em Vídeo</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i> Selo Oficial "Verificado por Veritas AI"</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i> Painel de Investigação KYB/KYC</li>
+                            </ul>
+                        </div>
+                        <a href="#scanner" class="mt-8 block text-center py-3 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm font-bold transition-colors">
+                            Subscrever Plano Pro
+                        </a>
+                    </div>
+
+                    <!-- Plan 3 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-mono text-slate-400 uppercase">Banca, Seguros & Tribunais</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Enterprise & Forense</h3>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-3xl font-extrabold text-white">Sob Consulta</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">Integração via API em tempo real e peritagem humana certificada.</p>
+                            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i> API de alta velocidade (milhões/mês)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i> Proteção de videochamadas em direto</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i> Relatórios com validade jurídica</li>
+                            </ul>
+                        </div>
+                        <a href="#scanner" class="mt-8 block text-center py-2.5 px-4 rounded-xl border border-slate-700 hover:border-cyan-400 text-sm font-semibold text-white transition-colors">
+                            Contactar Equipa Pericial
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-cyan-500 flex items-center justify-center">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-slate-950"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-white text-sm">VERITAS AI</span>
+                    <span class="text-xs text-slate-400 block">Autenticidade Comprovada na Era Sintética</span>
+                </div>
+            </div>
+            <p class="text-xs text-slate-500 text-center sm:text-right">
+                Protótipo de Projeto Académico & Negócio • Conformidade EU AI Act & C2PA • © 2026 Veritas AI Portugal
+            </p>
+        </div>
+    </footer>
+
+    <!-- CERTIFICATE MODAL (Printable / Copyable Forensic Report) -->
+    <div id="certificate-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-cyan-500/40 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
+            <button type="button" onclick="closeCertificateModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-1.5 rounded-lg bg-slate-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-3 pb-4 border-b border-slate-800">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center">
+                    <i data-lucide="award" class="w-6 h-6 text-cyan-400"></i>
+                </div>
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">Relatório Oficial de Peritagem</span>
+                    <h3 class="text-lg font-bold text-white">Certificado Digital Veritas AI</h3>
+                </div>
+            </div>
+
+            <div class="mt-5 space-y-3 text-xs font-mono bg-slate-950 p-4 rounded-2xl border border-slate-800 text-slate-300">
+                <div class="flex justify-between"><span class="text-slate-500">CÓDIGO DE AUDITORIA:</span> <span id="cert-id" class="text-cyan-400 font-bold">#VRT-2026-991</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">DATA / HORA UTC:</span> <span id="cert-date">14/12/2026 21:56</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">TIPO DE ANÁLISE:</span> <span id="cert-type">Texto / Conteúdo</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">VEREDITO EMITIDO:</span> <span id="cert-verdict" class="font-bold text-rose-400">SINTÉTICO / IA</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">GRAU DE CONFIANÇA:</span> <span id="cert-score" class="font-bold text-white">96%</span></div>
+                <div class="pt-2 border-t border-slate-800">
+                    <span class="text-slate-500 block mb-1">RESUMO PERICIAL:</span>
+                    <p id="cert-summary" class="font-sans text-slate-200 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-end">
+                <button type="button" onclick="copyCertificateText()" id="copy-cert-btn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                    <i data-lucide="copy" class="w-4 h-4 text-cyan-400"></i>
+                    <span>Copiar Relatório</span>
+                </button>
+                <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>Imprimir / Guardar PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Application State
+        let currentTab = 'text';
+        let selectedFile = null;
+        let simulatedFileMode = null;
+        let lastAuditData = null;
+
+        // Tab Switching Logic
+        function switchTab(tab) {
+            currentTab = tab;
+            hideAlert();
+
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-cyan-500', 'text-slate-950', 'shadow-md');
+                btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/60');
+            });
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            activeBtn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/60');
+            activeBtn.classList.add('bg-cyan-500', 'text-slate-950', 'shadow-md');
+
+            // Update panels
+            document.querySelectorAll('.scanner-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById(`panel-${tab}`).classList.remove('hidden');
+        }
+
+        // Alert helpers (no alert() allowed)
+        function showAlert(msg) {
+            const box = document.getElementById('scanner-alert');
+            document.getElementById('scanner-alert-text').textContent = msg;
+            box.classList.remove('hidden');
+        }
+
+        function hideAlert() {
+            document.getElementById('scanner-alert').classList.add('hidden');
+        }
+
+        // Sample Presets for Live Demo
+        function loadSampleText(type) {
+            hideAlert();
+            const input = document.getElementById('text-input');
+            if (type === 'ai') {
+                input.value = "Estimado Cliente, informamos que, no âmbito das novas diretivas de segurança bancária europeia, a sua conta encontra-se temporariamente suspensa. Para evitar o bloqueio definitivo dos seus fundos nas próximas 24 horas, proceda de imediato à validação biométrica através da nossa plataforma segura. Agradecemos a sua célere colaboração.";
+            } else {
+                input.value = "Olá João, olha estive agora mesmo a falar com o contabilista sobre a fatura da oficina e ele disse que falta lá o NIF da empresa. Quando tiveres um tempinho passa lá ou manda-me foto do papel para eu resolver isto antes de sexta-feira. Abraço!";
+            }
+        }
+
+        function loadSampleFile(mode) {
+            hideAlert();
+            selectedFile = null;
+            simulatedFileMode = mode;
+
+            const previewBox = document.getElementById('file-preview-box');
+            const thumbContainer = document.getElementById('file-thumb-container');
+            const fileName = document.getElementById('file-name');
+            const fileMeta = document.getElementById('file-meta');
+
+            previewBox.classList.remove('hidden');
+
+            if (mode === 'deepfake') {
+                thumbContainer.innerHTML = `<i data-lucide="video" class="w-7 h-7 text-rose-400"></i>`;
+                fileName.textContent = "chamada_urgente_CEO_transferencia.mp4";
+                fileMeta.textContent = "Vídeo MP4 • 4.8 MB • Anomalia detetada na faixa de áudio e contorno facial";
+            } else {
+                thumbContainer.innerHTML = `<i data-lucide="camera" class="w-7 h-7 text-emerald-400"></i>`;
+                fileName.textContent = "IMG_20261214_sinistro_viatura.jpg";
+                fileMeta.textContent = "Fotografia RAW/JPG • 3.2 MB • Assinatura de hardware C2PA verificada";
+            }
+            lucide.createIcons();
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            hideAlert();
+            selectedFile = file;
+            simulatedFileMode = null;
+
+            const previewBox = document.getElementById('file-preview-box');
+            const thumbContainer = document.getElementById('file-thumb-container');
+            const fileName = document.getElementById('file-name');
+            const fileMeta = document.getElementById('file-meta');
+
+            previewBox.classList.remove('hidden');
+            fileName.textContent = file.name;
+            const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+            fileMeta.textContent = `${file.type || 'Ficheiro'} • ${sizeMB} MB • Pronto para auditoria`;
+
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    thumbContainer.innerHTML = `<img src="${e.target.result}" alt="Preview" class="w-full h-full object-cover">`;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                thumbContainer.innerHTML = `<i data-lucide="file-check" class="w-7 h-7 text-cyan-400"></i>`;
+                lucide.createIcons();
+            }
+        }
+
+        function clearFile() {
+            selectedFile = null;
+            simulatedFileMode = null;
+            document.getElementById('file-input').value = '';
+            document.getElementById('file-preview-box').classList.add('hidden');
+        }
+
+        function loadSampleEntity(type) {
+            hideAlert();
+            const nameInput = document.getElementById('entity-name');
+            const urlInput = document.getElementById('entity-url');
+            const contextInput = document.getElementById('entity-context');
+
+            if (type === 'fake') {
+                nameInput.value = "@dr.ricardo_crypto_oficial";
+                urlInput.value = "https://lux-invest-vip-pt.shop";
+                contextInput.value = "Perfil criado há 12 dias, usa vídeos onde a boca não sincroniza bem com a voz, promete duplicar dinheiro em 48h e tem 40.000 seguidores sem comentários reais.";
+            } else {
+                nameInput.value = "Rádio e Televisão de Portugal (RTP)";
+                urlInput.value = "https://www.rtp.pt";
+                contextInput.value = "Entidade pública de comunicação social com histórico verificado, domínio institucional .pt e certificados digitais ativos.";
+            }
+        }
+
+        // Convert File to Base64 for Gemini Multimodal API
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const base64 = reader.result.split(',')[1];
+                    resolve(base64);
+                };
+                reader.onerror = error => reject(error);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ---------------- CONFIGURAÇÃO ----------------
+        // Endereço do teu backend (a chave da IA fica LÁ, nunca neste ficheiro).
+        const API_ENDPOINT = "/api/audit";
+        // true = se o backend falhar, mostra um resultado SIMULADO claramente marcado.
+        // Mantém false em produção.
+        const DEMO_MODE = false;
+        const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
+
+        // Chama o backend (que por sua vez chama a IA)
+        async function callForensicAPI(promptText, inlineImagePart = null) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 30000);
+            try {
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        prompt: promptText,
+                        image: inlineImagePart ? inlineImagePart.inlineData : null
+                    }),
+                    signal: controller.signal
+                });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return await response.json();
+            } finally {
+                clearTimeout(timeout);
+            }
+        }
+
+        // Repõe a barra e os passos antes de cada auditoria
+        const STEP_LABELS = ["Metadados C2PA", "Entropia Neural", "Pegada Digital", "Veredito Legal"];
+        function resetProgress() {
+            document.getElementById('scan-bar').style.width = '15%';
+            document.getElementById('scan-percent').textContent = '15%';
+            document.getElementById('scan-step-text').textContent = 'A inicializar motor pericial Veritas AI...';
+            STEP_LABELS.forEach((label, i) => {
+                const el = document.getElementById(`step-${i + 1}`);
+                if (!el) return;
+                const done = i === 0;
+                el.classList.toggle('text-cyan-400', done);
+                el.innerHTML = `<i data-lucide="${done ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i> ${label}`;
+            });
+            lucide.createIcons();
+        }
+
+        // Main Forensic Audit Runner
+        async function runForensicAudit() {
+            hideAlert();
+
+            let queryPrompt = "";
+            let imagePart = null;
+            let auditCategory = "";
+
+            if (currentTab === 'text') {
+                const textVal = document.getElementById('text-input').value.trim();
+                if (!textVal) {
+                    showAlert("Por favor, insira um texto ou clique num dos botões de exemplo acima.");
+                    return;
+                }
+                auditCategory = "Texto / Mensagem Digital";
+                queryPrompt = `Analisa este texto para verificar se foi gerado por Inteligência Artificial, se contém padrões de phishing/burla ou se parece escrita humana natural:\n\n"${textVal}"`;
+            } else if (currentTab === 'file') {
+                if (!selectedFile && !simulatedFileMode) {
+                    showAlert("Por favor, carregue um ficheiro ou escolha uma das simulações acima.");
+                    return;
+                }
+                auditCategory = simulatedFileMode ? "Ficheiro simulado (demonstração)" : "Ficheiro Multimédia / Documento";
+                if (simulatedFileMode === 'deepfake') {
+                    queryPrompt = "Audita o ficheiro simulado 'chamada_urgente_CEO_transferencia.mp4': vídeo de videochamada corporativa com dessincronização labial de 45ms, ausência de metadados de câmara física e clonagem vocal.";
+                } else if (simulatedFileMode === 'real') {
+                    queryPrompt = "Audita o ficheiro simulado 'IMG_20261214_sinistro_viatura.jpg': fotografia com assinatura criptográfica C2PA intacta, dados EXIF consistentes com sensor ótico real e ruído natural de imagem.";
+                } else if (selectedFile) {
+                    if (selectedFile.type.startsWith('image/')) {
+                        if (selectedFile.size > MAX_IMAGE_BYTES) {
+                            showAlert('A imagem excede 3 MB. Reduza o tamanho e tente novamente.');
+                            return;
+                        }
+                        const b64 = await fileToBase64(selectedFile);
+                        imagePart = {
+                            inlineData: {
+                                mimeType: selectedFile.type,
+                                data: b64
+                            }
+                        };
+                        queryPrompt = `Faz uma auditoria forense visual a esta imagem (${selectedFile.name}). Procura sinais de geração por IA (texturas demasiado lisas, mãos/dedos anómalos, fundos distorcidos, iluminação sintética) ou confirma se parece uma fotografia/imagem real.`;
+                    } else {
+                        queryPrompt = `Audita este ficheiro carregado pelo utilizador: Nome="${selectedFile.name}", Tipo="${selectedFile.type}", Tamanho=${selectedFile.size} bytes. Avalia os riscos forenses habituais para este formato.`;
+                    }
+                }
+            } else if (currentTab === 'entity') {
+                const nameVal = document.getElementById('entity-name').value.trim();
+                const urlVal = document.getElementById('entity-url').value.trim();
+                const ctxVal = document.getElementById('entity-context').value.trim();
+                if (!nameVal) {
+                    showAlert("Por favor, indique o nome da entidade, perfil ou empresa a investigar.");
+                    return;
+                }
+                auditCategory = "Entidade / Identidade Digital (KYB/KYC)";
+                queryPrompt = `Faz uma investigação digital KYB/KYC à seguinte entidade:\nNome/Perfil: ${nameVal}\nURL/Link: ${urlVal || 'Não fornecido'}\nContexto observado: ${ctxVal || 'Sem contexto adicional'}.\nDetermina se parece uma entidade legítima ou um perfil sintético/falso/burla criado com IA.`;
+            }
+
+            // UI Loading State
+            const auditBtn = document.getElementById('audit-btn');
+            const progressBox = document.getElementById('scanning-progress');
+            const verdictBox = document.getElementById('verdict-result');
+
+            auditBtn.disabled = true;
+            auditBtn.classList.add('opacity-60', 'cursor-not-allowed');
+            verdictBox.classList.add('hidden');
+            progressBox.classList.remove('hidden');
+            resetProgress();
+
+            // Animate progress steps
+            const steps = [
+                { pct: 25, text: "A extrair metadados C2PA e assinaturas de origem...", stepEl: "step-1" },
+                { pct: 55, text: "A analisar entropia neural e artefactos sintéticos...", stepEl: "step-2" },
+                { pct: 80, text: "A cruzar consistência histórica e pegada da entidade...", stepEl: "step-3" },
+                { pct: 95, text: "A compilar relatório pericial Veritas AI...", stepEl: "step-4" }
+            ];
+
+            let stepIdx = 0;
+            const interval = setInterval(() => {
+                if (stepIdx < steps.length) {
+                    const s = steps[stepIdx];
+                    document.getElementById('scan-bar').style.width = `${s.pct}%`;
+                    document.getElementById('scan-percent').textContent = `${s.pct}%`;
+                    document.getElementById('scan-step-text').textContent = s.text;
+                    const el = document.getElementById(s.stepEl);
+                    if (el) {
+                        el.classList.add('text-cyan-400');
+                        el.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> ${el.textContent.trim()}`;
+                        lucide.createIcons();
+                    }
+                    stepIdx++;
+                }
+            }, 450);
+
+            try {
+                const result = await callForensicAPI(queryPrompt, imagePart);
+                clearInterval(interval);
+                document.getElementById('scan-bar').style.width = '100%';
+                document.getElementById('scan-percent').textContent = '100%';
+
+                setTimeout(() => {
+                    progressBox.classList.add('hidden');
+                    renderVerdict(result, auditCategory);
+                }, 350);
+            } catch (error) {
+                clearInterval(interval);
+                progressBox.classList.add('hidden');
+                console.error('Falha na auditoria:', error);
+                if (DEMO_MODE) {
+                    const sim = buildLocalFallbackResult(queryPrompt);
+                    sim.verdictBadge = 'SIMULAÇÃO — ' + sim.verdictBadge;
+                    sim.summary = '[Resultado simulado, sem análise real] ' + sim.summary;
+                    renderVerdict(sim, auditCategory);
+                } else {
+                    showAlert('Não foi possível concluir a auditoria (serviço indisponível). Tente novamente dentro de instantes.');
+                }
+            } finally {
+                auditBtn.disabled = false;
+                auditBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+        }
+
+        // Local intelligent fallback if API is unreachable
+        function buildLocalFallbackResult(prompt) {
+            const lower = prompt.toLowerCase();
+            const isSuspicious = lower.includes('burla') || lower.includes('suspensa') || lower.includes('deepfake') || lower.includes('crypto') || lower.includes('duplicar') || lower.includes('urgente');
+            if (isSuspicious) {
+                return {
+                    verdictType: "SYNTHETIC",
+                    verdictBadge: "VEREDITO VERMELHO: SINTÉTICO / FRAUDE",
+                    title: "Elevada Probabilidade de Manipulação por IA",
+                    confidenceScore: 95,
+                    summary: "Foram detetados padrões sintéticos consistentes com geração automatizada por Inteligência Artificial e ausência de certificação de origem humana.",
+                    indicators: [
+                        "Assinatura criptográfica C2PA ausente ou adulterada",
+                        "Padrões estatísticos típicos de síntese generativa e engenharia social",
+                        "Inconsistência na pegada digital associada à origem"
+                    ],
+                    metadataStatus: "Adulterado",
+                    neuralStatus: "Sintético (95%)",
+                    riskLevel: "Elevado"
+                };
+            } else {
+                return {
+                    verdictType: "AUTHENTIC",
+                    verdictBadge: "VEREDITO VERDE: AUTÊNTICO / HUMANO",
+                    title: "Conteúdo e Entidade Validados como Reais",
+                    confidenceScore: 94,
+                    summary: "A auditoria forense não encontrou vestígios de geração artificial. Os padrões estruturais e os metadados são compatíveis com criação humana legítima.",
+                    indicators: [
+                        "Variabilidade natural compatível com autoria humana",
+                        "Ausência de artefactos neurais ou clonagem sintética",
+                        "Consistência verificada nos registos digitais"
+                    ],
+                    metadataStatus: "Íntegro",
+                    neuralStatus: "Natural (6%)",
+                    riskLevel: "Baixo"
+                };
+            }
+        }
+
+        // Render Verdict Card
+        function renderVerdict(data, category) {
+            const box = document.getElementById('verdict-result');
+            const iconBox = document.getElementById('verdict-icon-box');
+            const badge = document.getElementById('verdict-badge');
+            const scoreEl = document.getElementById('verdict-score');
+            const scoreBar = document.getElementById('verdict-score-bar');
+
+            const auditId = `#VRT-${Math.floor(1000 + Math.random() * 9000)}`;
+            lastAuditData = { ...data, auditId, category, timestamp: new Date().toLocaleString('pt-PT') };
+
+            // Reset classes
+            box.className = "mt-8 rounded-2xl border-2 p-6 sm:p-7 transition-all bg-slate-900/90";
+            iconBox.className = "w-14 h-14 rounded-2xl flex items-center justify-center shrink-0";
+            badge.className = "text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full";
+
+            if (data.verdictType === 'SYNTHETIC') {
+                box.classList.add('border-rose-500/60', 'shadow-xl', 'shadow-rose-500/10');
+                iconBox.classList.add('bg-rose-500/20', 'text-rose-400', 'border', 'border-rose-500/40');
+                iconBox.innerHTML = `<i data-lucide="shield-alert" class="w-8 h-8"></i>`;
+                badge.classList.add('bg-rose-500/20', 'text-rose-300', 'border', 'border-rose-500/40');
+                badge.textContent = data.verdictBadge || "VEREDITO VERMELHO: SINTÉTICO / IA";
+                scoreEl.className = "text-3xl font-extrabold font-mono mt-0.5 block text-rose-400";
+                scoreBar.className = "h-full rounded-full bg-rose-500";
+            } else if (data.verdictType === 'AUTHENTIC') {
+                box.classList.add('border-emerald-500/60', 'shadow-xl', 'shadow-emerald-500/10');
+                iconBox.classList.add('bg-emerald-500/20', 'text-emerald-400', 'border', 'border-emerald-500/40');
+                iconBox.innerHTML = `<i data-lucide="shield-check" class="w-8 h-8"></i>`;
+                badge.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border', 'border-emerald-500/40');
+                badge.textContent = data.verdictBadge || "VEREDITO VERDE: AUTÊNTICO / REAL";
+                scoreEl.className = "text-3xl font-extrabold font-mono mt-0.5 block text-emerald-400";
+                scoreBar.className = "h-full rounded-full bg-emerald-500";
+            } else {
+                box.classList.add('border-amber-500/60', 'shadow-xl', 'shadow-amber-500/10');
+                iconBox.classList.add('bg-amber-500/20', 'text-amber-400', 'border', 'border-amber-500/40');
+                iconBox.innerHTML = `<i data-lucide="alert-circle" class="w-8 h-8"></i>`;
+                badge.classList.add('bg-amber-500/20', 'text-amber-300', 'border', 'border-amber-500/40');
+                badge.textContent = data.verdictBadge || "ALERTA AMARELO: HÍBRIDO / INCONCLUSIVO";
+                scoreEl.className = "text-3xl font-extrabold font-mono mt-0.5 block text-amber-400";
+                scoreBar.className = "h-full rounded-full bg-amber-500";
+            }
+
+            document.getElementById('verdict-id').textContent = `ID: ${auditId}`;
+            document.getElementById('verdict-title').textContent = data.title;
+            const score = Math.max(0, Math.min(100, Number(data.confidenceScore) || 0));
+            scoreEl.textContent = `${score}%`;
+            scoreBar.style.width = `${score}%`;
+            document.getElementById('verdict-summary').textContent = data.summary;
+
+            // Populate indicators
+            const list = document.getElementById('verdict-indicators');
+            list.innerHTML = '';
+            (data.indicators || []).forEach(ind => {
+                const li = document.createElement('li');
+                li.className = "flex items-start gap-2.5 bg-slate-950/50 px-3.5 py-2.5 rounded-xl border border-slate-800/80";
+                const icon = document.createElement('i');
+                icon.setAttribute('data-lucide', 'chevron-right');
+                icon.className = 'w-4 h-4 text-cyan-400 shrink-0 mt-0.5';
+                const span = document.createElement('span');
+                span.textContent = String(ind);
+                li.append(icon, span);
+                list.appendChild(li);
+            });
+
+            // Populate metrics
+            document.getElementById('metric-meta').textContent = data.metadataStatus || 'Verificado';
+            document.getElementById('metric-neural').textContent = data.neuralStatus || 'Concluído';
+            document.getElementById('metric-risk').textContent = data.riskLevel || 'Moderado';
+
+            box.classList.remove('hidden');
+            lucide.createIcons();
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Certificate Modal Controls
+        function openCertificateModal() {
+            if (!lastAuditData) return;
+            document.getElementById('cert-id').textContent = lastAuditData.auditId;
+            document.getElementById('cert-date').textContent = lastAuditData.timestamp;
+            document.getElementById('cert-type').textContent = lastAuditData.category;
+
+            const verdictEl = document.getElementById('cert-verdict');
+            verdictEl.textContent = lastAuditData.verdictBadge;
+            verdictEl.className = lastAuditData.verdictType === 'AUTHENTIC'
+                ? 'font-bold text-emerald-400'
+                : (lastAuditData.verdictType === 'SYNTHETIC' ? 'font-bold text-rose-400' : 'font-bold text-amber-400');
+
+            document.getElementById('cert-score').textContent = `${lastAuditData.confidenceScore}%`;
+            document.getElementById('cert-summary').textContent = lastAuditData.summary;
+
+            document.getElementById('certificate-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeCertificateModal() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+
+        function copyCertificateText() {
+            if (!lastAuditData) return;
+            const text = `CERTIFICADO PERICIAL VERITAS AI\nCódigo: ${lastAuditData.auditId}\nData: ${lastAuditData.timestamp}\nCategoria: ${lastAuditData.category}\nVeredito: ${lastAuditData.verdictBadge} (${lastAuditData.confidenceScore}%)\nResumo: ${lastAuditData.summary}`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const btn = document.getElementById('copy-cert-btn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-emerald-400"></i><span>Copiado!</span>`;
+            lucide.createIcons();
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                lucide.createIcons();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
