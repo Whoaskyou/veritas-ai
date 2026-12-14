@@ -54,6 +54,18 @@
                 radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
                 radial-gradient(circle at 85% 75%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
         }
+        .gradient-text {
+            display: inline-block;
+            color: #22d3ee; /* cor de reserva: se o gradiente falhar, o texto continua visível */
+        }
+        @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+            .gradient-text {
+                background-image: linear-gradient(90deg, #22d3ee 0%, #7dd3fc 50%, #3b82f6 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+        }
         .glass-panel {
             background: rgba(15, 23, 42, 0.72);
             backdrop-filter: blur(16px);
@@ -135,11 +147,11 @@
                 </div>
 
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
-                    A <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500">Polícia da Verdade</span> no Mundo Digital
+                    A <span class="gradient-text">Polícia da Verdade</span> no Mundo Digital
                 </h1>
 
                 <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                    Auditoria forense e verificação em tempo real de <strong class="text-white">vídeos, áudios, fotografias, textos e entidades digitais</strong>. Distinguimos o conteúdo humano autêntico da manipulação gerada por Inteligência Artificial.
+                    Auditoria forense e verificação em tempo real de <strong class="text-white">vídeos, áudios, fotografias, textos e entidades digitais</strong>. Ajudamos a identificar sinais de manipulação e de conteúdo gerado por Inteligência Artificial.
                 </p>
 
                 <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
@@ -156,12 +168,12 @@
                 <!-- Quick Trust Metrics -->
                 <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
                     <div class="glass-card rounded-2xl p-4 text-center">
-                        <p class="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-mono">99.2%</p>
-                        <p class="text-xs text-slate-400 mt-1">Precisão na Deteção Deepfake</p>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-mono">BETA</p>
+                        <p class="text-xs text-slate-400 mt-1">Versão de demonstração</p>
                     </div>
                     <div class="glass-card rounded-2xl p-4 text-center">
-                        <p class="text-2xl sm:text-3xl font-extrabold text-white font-mono">&lt; 2.4s</p>
-                        <p class="text-xs text-slate-400 mt-1">Tempo Médio de Peritagem</p>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white font-mono">3</p>
+                        <p class="text-xs text-slate-400 mt-1">Modos: texto, ficheiro, entidade</p>
                     </div>
                     <div class="glass-card rounded-2xl p-4 text-center">
                         <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">360º</p>
@@ -169,7 +181,7 @@
                     </div>
                     <div class="glass-card rounded-2xl p-4 text-center">
                         <p class="text-2xl sm:text-3xl font-extrabold text-blue-400 font-mono">C2PA</p>
-                        <p class="text-xs text-slate-400 mt-1">Certificação Criptográfica</p>
+                        <p class="text-xs text-slate-400 mt-1">Padrão em integração</p>
                     </div>
                 </div>
             </div>
@@ -209,7 +221,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <label for="text-input" class="text-sm font-medium text-slate-200 flex items-center gap-2">
                                 <i data-lucide="terminal" class="w-4 h-4 text-cyan-400"></i>
-                                Cole o texto, e-mail suspeito, notícia ou excerto de trabalho académico:
+                                Cole o texto, e-mail suspeito ou notícia:
                             </label>
                             <div class="flex flex-wrap items-center gap-2">
                                 <button type="button" onclick="loadSampleText('ai')" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition-colors">
@@ -396,30 +408,21 @@
                                     <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-3">Métricas de Auditoria</h4>
                                     <div class="space-y-3 text-xs">
                                         <div>
-                                            <div class="flex justify-between mb-1">
+                                            <div class="flex justify-between items-start gap-3 mb-1">
                                                 <span class="text-slate-400">Assinatura / Metadados</span>
-                                                <span id="metric-meta" class="font-mono font-bold text-white">Ausente</span>
-                                            </div>
-                                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                                                <div id="metric-meta-bar" class="h-full bg-cyan-400" style="width: 85%"></div>
+                                                <span id="metric-meta" class="font-mono font-bold text-white text-right break-words">Ausente</span>
                                             </div>
                                         </div>
                                         <div>
-                                            <div class="flex justify-between mb-1">
+                                            <div class="flex justify-between items-start gap-3 mb-1">
                                                 <span class="text-slate-400">Anomalias Neurais</span>
-                                                <span id="metric-neural" class="font-mono font-bold text-white">Crítico</span>
-                                            </div>
-                                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                                                <div id="metric-neural-bar" class="h-full bg-rose-500" style="width: 92%"></div>
+                                                <span id="metric-neural" class="font-mono font-bold text-white text-right break-words">Crítico</span>
                                             </div>
                                         </div>
                                         <div>
-                                            <div class="flex justify-between mb-1">
+                                            <div class="flex justify-between items-start gap-3 mb-1">
                                                 <span class="text-slate-400">Risco de Fraude</span>
-                                                <span id="metric-risk" class="font-mono font-bold text-white">Elevado</span>
-                                            </div>
-                                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                                                <div id="metric-risk-bar" class="h-full bg-amber-400" style="width: 90%"></div>
+                                                <span id="metric-risk" class="font-mono font-bold text-white text-right break-words">Elevado</span>
                                             </div>
                                         </div>
                                     </div>
@@ -532,19 +535,19 @@
                                 <i data-lucide="file-code-2" class="w-6 h-6 text-purple-400"></i>
                             </div>
                             <h3 class="text-lg font-bold text-white">Texto & Documentos</h3>
-                            <p class="text-xs font-mono text-purple-400 mt-1">Auditoria Linguística</p>
+                            <p class="text-xs font-mono text-purple-400 mt-1">Triagem de Mensagens</p>
                             <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
                                 <li class="flex items-start gap-2">
                                     <i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
-                                    <span>Deteta padrões estatísticos de escrita gerada por LLMs.</span>
+                                    <span>Sinaliza indícios de texto gerado por IA (indicador, nunca prova).</span>
                                 </li>
                                 <li class="flex items-start gap-2">
                                     <i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
-                                    <span>Bloqueia e-mails de phishing ultra-realistas e contratos falsos.</span>
+                                    <span>Deteta sinais de phishing e burla: urgência, pedidos de dados, falsas identidades.</span>
                                 </li>
                                 <li class="flex items-start gap-2">
                                     <i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
-                                    <span>Verifica originalidade de teses e trabalhos académicos.</span>
+                                    <span>Cada resultado traz grau de confiança e justificação.</span>
                                 </li>
                             </ul>
                         </div>
@@ -576,8 +579,8 @@
                             <strong class="text-slate-200">Situação:</strong> Uma empresa recebe uma videochamada urgente do CEO a ordenar uma transferência bancária confidencial.
                         </p>
                         <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
-                            <strong class="text-cyan-400 block mb-1">Ação Veritas AI:</strong>
-                            O nosso plugin analisa o vídeo e a voz em tempo real, deteta síntese facial de IA (deepfake) e bloqueia a operação antes que o dinheiro saia.
+                            <strong class="text-cyan-400 block mb-1">Objetivo do produto (em desenvolvimento):</strong>
+                            Analisar o vídeo e a voz durante a chamada, sinalizar indícios de síntese facial ou vocal e alertar a equipa antes de qualquer transferência.
                         </div>
                     </div>
 
@@ -984,7 +987,7 @@
                                 data: b64
                             }
                         };
-                        queryPrompt = `Faz uma auditoria forense visual a esta imagem (${selectedFile.name}). Procura sinais de geração por IA (texturas demasiado lisas, mãos/dedos anómalos, fundos distorcidos, iluminação sintética) ou confirma se parece uma fotografia/imagem real.`;
+                        queryPrompt = `Faz uma auditoria visual a esta imagem, com base apenas nos píxeis. Procura sinais de geração por IA (texturas demasiado lisas, mãos/dedos anómalos, fundos distorcidos, iluminação sintética) ou confirma se parece uma fotografia/imagem real.`;
                     } else {
                         queryPrompt = `Audita este ficheiro carregado pelo utilizador: Nome="${selectedFile.name}", Tipo="${selectedFile.type}", Tamanho=${selectedFile.size} bytes. Avalia os riscos forenses habituais para este formato.`;
                     }
@@ -1169,9 +1172,10 @@
             });
 
             // Populate metrics
-            document.getElementById('metric-meta').textContent = data.metadataStatus || 'Verificado';
-            document.getElementById('metric-neural').textContent = data.neuralStatus || 'Concluído';
-            document.getElementById('metric-risk').textContent = data.riskLevel || 'Moderado';
+            const short = (v, d) => { v = String(v || d); return v.length > 36 ? v.slice(0, 35) + '…' : v; };
+            document.getElementById('metric-meta').textContent = short(data.metadataStatus, 'Verificado');
+            document.getElementById('metric-neural').textContent = short(data.neuralStatus, 'Concluído');
+            document.getElementById('metric-risk').textContent = short(data.riskLevel, 'Moderado');
 
             box.classList.remove('hidden');
             lucide.createIcons();
